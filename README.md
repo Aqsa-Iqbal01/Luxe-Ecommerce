@@ -159,7 +159,7 @@ ecommerce-store/
 
 ### Access
 - Click the "🔧 Admin" button in the top-right corner
-- Enter password: `admin123`
+- Enter password: `password`
 
 ### Features
 - View total orders and revenue
