@@ -35,10 +35,24 @@ export function Header() {
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
+                  onKeyPress={(e) => {
+                    if (e.key === 'Enter' && searchQuery.trim()) {
+                      router.push(`/?search=${encodeURIComponent(searchQuery)}`);
+                    }
+                  }}
                   placeholder="Search products..."
                   className="w-full px-4 py-2 sm:py-3 bg-slate-50 border border-slate-200 rounded-lg text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white transition"
                 />
-                <span className="absolute right-4 top-2.5 sm:top-3 text-slate-400">🔍</span>
+                <button
+                  onClick={() => {
+                    if (searchQuery.trim()) {
+                      router.push(`/?search=${encodeURIComponent(searchQuery)}`);
+                    }
+                  }}
+                  className="absolute right-4 top-2.5 sm:top-3 text-slate-400 hover:text-slate-600 transition"
+                >
+                  🔍
+                </button>
               </div>
             </div>
 
@@ -104,10 +118,24 @@ export function Header() {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
+                onKeyPress={(e) => {
+                  if (e.key === 'Enter' && searchQuery.trim()) {
+                    router.push(`/?search=${encodeURIComponent(searchQuery)}`);
+                  }
+                }}
                 placeholder="Search..."
                 className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-gray-900 focus:bg-white transition"
               />
-              <span className="absolute right-3 top-2 text-gray-400">🔍</span>
+              <button
+                onClick={() => {
+                  if (searchQuery.trim()) {
+                    router.push(`/?search=${encodeURIComponent(searchQuery)}`);
+                  }
+                }}
+                className="absolute right-3 top-2 text-gray-400 hover:text-gray-600 transition"
+              >
+                🔍
+              </button>
             </div>
           </div>
 
@@ -128,12 +156,29 @@ export function Header() {
         </div>
 
         {showMobileMenu && (
-          <div className="sm:hidden bg-gray-50 border-t border-gray-200 p-4 space-y-3">
+          <div className="sm:hidden bg-gray-50 border-t border-gray-200 p-4 space-y-3 w-full overflow-visible">
+            <div className="space-y-2 mb-4 pb-4 border-b border-gray-200">
+              <p className="text-xs font-semibold text-gray-500 uppercase">Categories</p>
+              {['All', 'Women', 'Men', 'Shoes', 'Accessories', 'Bags'].map((item) => (
+                <button
+                  key={item}
+                  onClick={() => {
+                    const category = item === 'All' ? '' : item.toLowerCase();
+                    router.push(category ? `/?category=${category}` : '/');
+                    setShowMobileMenu(false);
+                  }}
+                  className="block w-full text-left text-gray-600 hover:text-amber-600 transition font-semibold text-sm py-2 px-2 rounded hover:bg-gray-100"
+                >
+                  {item}
+                </button>
+              ))}
+            </div>
+
             {isLoggedIn ? (
               <>
                 <Link
                   href="/account"
-                  className="block text-gray-600 hover:text-gray-900 transition font-semibold text-sm py-2"
+                  className="block text-gray-600 hover:text-gray-900 transition font-semibold text-sm py-2 px-2 rounded hover:bg-gray-100"
                 >
                   {user?.firstName}'s Account
                 </Link>
@@ -142,7 +187,7 @@ export function Header() {
                     logout();
                     setShowMobileMenu(false);
                   }}
-                  className="w-full text-left text-gray-600 hover:text-gray-900 transition font-semibold text-sm py-2"
+                  className="w-full text-left text-gray-600 hover:text-gray-900 transition font-semibold text-sm py-2 px-2 rounded hover:bg-gray-100"
                 >
                   Logout
                 </button>
@@ -151,13 +196,13 @@ export function Header() {
               <>
                 <Link
                   href="/auth/login"
-                  className="block text-gray-600 hover:text-gray-900 transition font-semibold text-sm py-2"
+                  className="block text-gray-600 hover:text-gray-900 transition font-semibold text-sm py-2 px-2 rounded hover:bg-gray-100"
                 >
                   Login
                 </Link>
                 <Link
                   href="/auth/signup"
-                  className="block text-gray-600 hover:text-gray-900 transition font-semibold text-sm py-2"
+                  className="block text-gray-600 hover:text-gray-900 transition font-semibold text-sm py-2 px-2 rounded hover:bg-gray-100"
                 >
                   Sign Up
                 </Link>
@@ -185,7 +230,9 @@ export function Header() {
           </div>
         </div>
       )}
-      <AdminDashboard showCart={showCart} />
+      <div className="hidden sm:block">
+        <AdminDashboard showCart={showCart} />
+      </div>
     </>
   );
 }

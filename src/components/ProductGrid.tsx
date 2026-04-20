@@ -17,9 +17,10 @@ export function ProductGrid({ products = allProducts }: ProductGridProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const categoryParam = searchParams.get('category') as Category | null;
+  const searchParam = searchParams.get('search') || '';
 
   const [selectedCategory, setSelectedCategory] = useState<Category>('all');
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState(searchParam);
   const [priceRange, setPriceRange] = useState<[number, number]>([0, 10000]);
   const [sortBy, setSortBy] = useState<SortOption>('newest');
   const [showFilters, setShowFilters] = useState(false);
@@ -31,6 +32,12 @@ export function ProductGrid({ products = allProducts }: ProductGridProps) {
       setSelectedCategory('all');
     }
   }, [categoryParam]);
+
+  useEffect(() => {
+    if (searchParam) {
+      setSearchQuery(searchParam);
+    }
+  }, [searchParam]);
 
   const categories: { id: Category; label: string }[] = [
     { id: 'all', label: 'All' },
