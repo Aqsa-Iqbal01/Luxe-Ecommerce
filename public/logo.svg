@@ -1,0 +1,28 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="100" cy="100" r="95" fill="#1f2937" stroke="#ffffff" stroke-width="2"/>
+
+  <!-- Shopping cart -->
+  <g transform="translate(100, 100)">
+    <!-- Cart body -->
+    <path d="M -25 -5 L -20 25 L 20 25 L 25 -5 Z" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+
+    <!-- Cart handle -->
+    <path d="M -20 -5 Q -30 -20 -15 -30 Q 0 -35 15 -30 Q 30 -20 20 -5" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Cart wheels -->
+    <circle cx="-15" cy="28" r="3" fill="#ffffff"/>
+    <circle cx="15" cy="28" r="3" fill="#ffffff"/>
+
+    <!-- Items in cart -->
+    <rect x="-15" y="5" width="10" height="12" fill="#fbbf24" rx="1"/>
+    <rect x="5" y="8" width="10" height="12" fill="#fbbf24" rx="1"/>
+
+    <!-- Sparkle -->
+    <circle cx="-32" cy="-10" r="2.5" fill="#fbbf24"/>
+    <circle cx="32" cy="-5" r="2" fill="#fbbf24"/>
+  </g>
+
+  <!-- Text -->
+  <text x="100" y="165" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle">LUXE</text>
+</svg>
