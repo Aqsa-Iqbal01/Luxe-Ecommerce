@@ -19,7 +19,7 @@ A modern, production-ready eCommerce platform built with Next.js, React, Tailwin
 - **Account Management**: Manage profile and preferences
 
 ### Admin Features
-- **Admin Dashboard**: Access with password (default: `admin123`)
+- **Admin Dashboard**: Access with password (default: `password`)
 - **Product Inventory**: View all products with stock levels
 - **Order Management**: Monitor orders and revenue
 - **Analytics**: View key metrics (total orders, revenue, low stock items)
@@ -159,7 +159,7 @@ ecommerce-store/
 
 ### Access
 - Click the "🔧 Admin" button in the top-right corner
-- Enter password: `admin123`
+- Enter password: `password`
 
 ### Features
 - View total orders and revenue
